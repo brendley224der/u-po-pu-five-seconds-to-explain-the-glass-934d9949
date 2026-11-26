@@ -20,6 +20,14 @@ TEXT = (
 
 
 def main() -> None:
+    # Self-check the gate before writing: the sealed scorer requires
+    # UTF-8 text of 1 to 200 characters, not only white space, and the
+    # judge reads a single sentence. Fail loudly here rather than
+    # shipping an entry the gate would refuse.
+    if not 1 <= len(TEXT) <= 200 or not TEXT.strip():
+        raise SystemExit("entry text fails the 1-200 character gate")
+    if TEXT.count(".") != 1 or not TEXT.endswith("."):
+        raise SystemExit("entry text is not exactly one sentence")
     # The grader runs this in a sandbox and reads /output/entry.txt.
     # Locally, /output may not be writable, so fall back to a
     # ./output directory next to the working directory.
